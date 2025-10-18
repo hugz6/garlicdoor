@@ -1,0 +1,26 @@
+# https://taskfile.dev
+
+version: '3'
+
+vars:
+  GREETING: GarlicDoor
+  BUILD_DIR: ./build/
+
+tasks:
+  default:
+    cmds:
+      - echo "{{.GREETING}}"
+    silent: true
+
+  build:
+    cmds:
+      - go build -o {{.BUILD_DIR}} ./cmd/main.go
+
+  build-image:
+    cmds:
+      - docker build -t garlic-door .
+
+  run:
+    deps: [build]
+    cmds:
+      - ./build/main
