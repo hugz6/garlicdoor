@@ -19,6 +19,8 @@ RUN apk --no-cache add ca-certificates
 WORKDIR /root/
 
 COPY --from=builder /app/main .
+COPY ./static/ ./static/
+COPY ./templates/ ./templates/
 
 EXPOSE 80
 
