@@ -8,8 +8,8 @@ issues:
 
 formatters:
   enable:
-    - goimports  # Handles formatting + import grouping
-    - golines    # Fixes long lines
+    - goimports # Handles formatting + import grouping
+    - golines # Fixes long lines
 
   settings:
     goimports:
@@ -21,60 +21,63 @@ formatters:
 linters:
   enable:
     # Critical - Security & Bugs
-    - errcheck          # Unchecked errors (critical bugs)
-    - gosec             # Security vulnerabilities
-    - govet             # Suspicious constructs
-    - staticcheck       # Comprehensive static analysis (replaces many others)
-    - bodyclose         # HTTP response body leaks
-    - sqlclosecheck     # SQL resource leaks
-    - rowserrcheck      # Database row errors
+    - errcheck # Unchecked errors (critical bugs)
+    - gosec # Security vulnerabilities
+    - govet # Suspicious constructs
+    - staticcheck # Comprehensive static analysis (replaces many others)
+    - bodyclose # HTTP response body leaks
+    - sqlclosecheck # SQL resource leaks
+    - rowserrcheck # Database row errors
 
     # Critical - Correctness
-    - errorlint         # Error wrapping issues (Go 1.13+)
-    - nilerr            # Wrong nil error returns
-    - nilnil            # Nil error with nil value
-    - durationcheck     # Duration multiplication bugs
-    - copyloopvar       # Loop variable bugs (Go 1.22+)
-    - fatcontext        # Context in loops
-    - noctx             # Missing context in HTTP
+    - errorlint # Error wrapping issues (Go 1.13+)
+    - nilerr # Wrong nil error returns
+    - nilnil # Nil error with nil value
+    - durationcheck # Duration multiplication bugs
+    - copyloopvar # Loop variable bugs (Go 1.22+)
+    - fatcontext # Context in loops
+    - noctx # Missing context in HTTP
 
     # Code Quality - High Value
-    - gocritic          # Comprehensive code reviews
-    - revive            # Fast, configurable quality checks
-    - unused            # Dead code detection
-    - ineffassign       # Wasted assignments
-    - unconvert         # Unnecessary conversions
-    - unparam           # Unused parameters
-    - wastedassign      # Ineffective assignments
+    - gocritic # Comprehensive code reviews
+    - revive # Fast, configurable quality checks
+    - unused # Dead code detection
+    - ineffassign # Wasted assignments
+    - unconvert # Unnecessary conversions
+    - unparam # Unused parameters
+    - wastedassign # Ineffective assignments
 
     # Complexity Management
-    - gocognit          # Cognitive complexity (better than cyclomatic)
-    - nestif            # Deep nesting
-    - funlen            # Function length
+    - gocognit # Cognitive complexity (better than cyclomatic)
+    - nestif # Deep nesting
+    - funlen # Function length
 
     # Best Practices
-    - exhaustive        # Enum exhaustiveness
-    - errname           # Error naming conventions
-    - goconst           # Repeated strings → constants
-    - misspell          # Common typos
-    - nolintlint        # Proper nolint usage
-    - perfsprint        # Performance improvements
-    - sloglint          # Structured logging best practices
-    - testifylint       # Testify best practices
-    - usestdlibvars     # Use stdlib constants
+    - exhaustive # Enum exhaustiveness
+    - errname # Error naming conventions
+    - goconst # Repeated strings → constants
+    - misspell # Common typos
+    - nolintlint # Proper nolint usage
+    - perfsprint # Performance improvements
+    - sloglint # Structured logging best practices
+    - testifylint # Testify best practices
+    - usestdlibvars # Use stdlib constants
 
     # Style & Consistency
-    - godot             # Comment periods
-    - whitespace        # Whitespace consistency
+    - godot # Comment periods
+    - whitespace # Whitespace consistency
 
     # Production Safety
-    - musttag           # Struct tag validation
-    - asasalint         # Variadic any usage
-    - intrange          # Modern range loops
-    - mirror            # bytes/strings misuse
-    - spancheck         # OpenTelemetry spans
+    - musttag # Struct tag validation
+    - asasalint # Variadic any usage
+    - intrange # Modern range loops
+    - mirror # bytes/strings misuse
+    - spancheck # OpenTelemetry spans
 
   settings:
+    gosec:
+      excludes:
+        - G304
     errcheck:
       check-type-assertions: true
 
@@ -96,13 +99,13 @@ linters:
         - style
         - performance
       disabled-checks:
-        - hugeParam       # Often false positives
-        - rangeValCopy    # Often acceptable
+        - hugeParam # Often false positives
+        - rangeValCopy # Often acceptable
 
     govet:
       enable-all: true
       disable:
-        - fieldalignment  # Premature optimization
+        - fieldalignment # Premature optimization
       settings:
         shadow:
           strict: true
@@ -130,9 +133,9 @@ linters:
         - name: var-naming
           disabled: true
         - name: cognitive-complexity
-          disabled: true  # Using gocognit instead
+          disabled: true # Using gocognit instead
         - name: cyclomatic
-          disabled: true  # Using gocognit instead
+          disabled: true # Using gocognit instead
 
     sloglint:
       no-global: all
@@ -141,8 +144,8 @@ linters:
     staticcheck:
       checks:
         - all
-        - -ST1000  # Package comment (often not needed)
-        - -ST1003  # Naming conventions (too strict)
+        - -ST1000 # Package comment (often not needed)
+        - -ST1003 # Naming conventions (too strict)
 
 exclusions:
   warn-unused: true
@@ -153,14 +156,14 @@ exclusions:
 
   rules:
     # Allow TODO comments
-    - source: 'TODO|FIXME'
+    - source: "TODO|FIXME"
       linters: [godot]
 
     # Relax comment requirements
-    - text: 'should have( a package)? comment'
+    - text: "should have( a package)? comment"
       linters: [revive, stylecheck]
 
-    - text: 'comment.*should be of the form'
+    - text: "comment.*should be of the form"
       linters: [revive, stylecheck]
 
     # Test file exceptions

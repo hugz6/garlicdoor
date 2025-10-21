@@ -4,13 +4,13 @@ repos:
     hooks:
       - id: golangci-lint
         args: ["--fix"]
-        pass_filenames: false
+        # pass_filenames: false
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
       - id: check-added-large-files
-        exclude: 'static/'
+        exclude: "static/"
       - id: check-merge-conflict
       - id: end-of-file-fixer
       - id: trailing-whitespace

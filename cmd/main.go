@@ -16,15 +16,11 @@ func main() {
 	// Initialize appconfig
 	appconf := appcfg.NewAppConfig()
 
-	// Initialize config manager
-	configManager, err := config.NewConfigManager("config.yaml")
+	// Initialize a new config
+	cfg, err := config.NewConfig("config.yaml")
 	if err != nil {
 		log.Fatal("Error loading config:", err)
 	}
-
-	// Start watching for config changes
-	configManager.StartWatcher()
-	log.Println("Config watcher started - changes will be auto-reloaded")
 
 	// Parse template with custom functions
 	tmpl := template.Must(template.New("index.html").Funcs(template.FuncMap{
@@ -33,9 +29,6 @@ func main() {
 
 	// Handler for main page
 	http.HandleFunc("/", func(w http.ResponseWriter, _ *http.Request) {
-		// Get current config (thread-safe)
-		cfg := configManager.GetConfig()
-
 		tmplErr := tmpl.Execute(w, cfg)
 		if tmplErr != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
